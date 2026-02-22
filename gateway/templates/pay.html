@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3>Confirmar pago</h3>
+<p>Estás a punto de pagar:</p>
+<div class="amount">${{ amount }}</div>
+<p>Order: <code>{{ order_id }}</code></p>
+<hr>
+<a href="{{ success_url }}" class="btn btn-green">Pagar ahora</a>
+<a href="{{ cancel_url }}" class="btn btn-red">Cancelar</a>
+{% endblock %}

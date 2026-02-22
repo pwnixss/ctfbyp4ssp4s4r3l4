@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+<div class="checkout-box">
+  <p>Total: <strong>${{ product.price }}</strong></p>
+
+  <button class="btn primary"
+          onclick="window.location='{{ gateway_url }}'">
+    Continuar con el pago 
+  </button>
+</div>
+{% endblock %}

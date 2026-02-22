@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DevStore</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <button class="menu-btn" onclick="openMenu()">☰</button>
+    <div class="logo">DevStore</div>
+  </div>
+
+  <div class="nav-icons">
+    <a href="/">
+      <!-- Home Icon -->
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 10L12 3l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+      </svg>
+    </a>
+
+    <a href="/cart">
+      <!-- Cart Icon -->
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="20" r="1"/>
+        <circle cx="17" cy="20" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+<div id="sidebar" class="sidebar">
+  <div class="sidebar-header">
+    <span>Menú</span>
+    <button class="close-btn" onclick="closeMenu()">✕</button>
+  </div>
+
+  <a href="/">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 10L12 3l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+    </svg>
+    Inicio
+  </a>
+
+  <a href="/cart">
+    <svg viewBox="0 0 24 24">
+      <circle cx="9" cy="20" r="1"/>
+      <circle cx="17" cy="20" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    Mi carrito
+  </a>
+
+  <a href="https://youtube.com/@Being0xff" target="_blank">
+    <svg viewBox="0 0 24 24">
+      <path d="M10 15l5-3-5-3v6z"/>
+      <rect x="2" y="4" width="20" height="16" rx="4"/>
+    </svg>
+    Pwnix YouTube
+  </a>
+
+  <a href="https://github.com/pwnixss/ctfbyp4ssp4s4r3l4" target="_blank">
+    <svg viewBox="0 0 24 24">
+      <path d="M10 15l5-3-5-3v6z"/>
+      <rect x="2" y="4" width="20" height="16" rx="4"/>
+    </svg>
+    Código fuente
+  </a>
+</div>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+function openMenu() {
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("overlay").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeMenu() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("active");
+  document.body.style.overflow = "auto";
+}
+</script>
+
+</body>
+</html>

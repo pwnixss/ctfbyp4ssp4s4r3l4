@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sistema de compra</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <h2 style="text-align:center">RadGateway Payments</h2>
+  <div class="card">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
